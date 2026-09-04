@@ -32,6 +32,20 @@ class TestPolicyFromExtra:
         assert p.is_admin("anyone") is True
         assert p.can_run("anyone", "stop") is True
 
+    def test_explicit_empty_admin_list_enables_guest_only_scope(self):
+        p = policy_from_extra(
+            {
+                "allow_admin_from": [],
+                "user_allowed_commands": [],
+            },
+            "dm",
+        )
+        assert p.enabled is True
+        assert p.is_admin("anyone") is False
+        assert p.can_run("anyone", "help") is True
+        assert p.can_run("anyone", "status") is False
+        assert p.can_run("anyone", "update") is False
+
 
     def test_id_coercion_ints_become_strings(self):
         # YAML often loads numeric IDs as ints; we stringify on ingest.

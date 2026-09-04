@@ -185,7 +185,11 @@ def policy_from_extra(extra: dict, scope: str) -> SlashAccessPolicy:
         # so operators only need to list it once if it's the same.
         cmds = _coerce_command_list(extra.get("group_user_allowed_commands"))
 
-    enabled = bool(admin_ids)
+    # Presence, rather than truthiness, enables the scope.  An explicit empty
+    # admin list is useful for guest-only contexts (for example a shared group
+    # where nobody should receive admin slash-command access).  Omitting the
+    # key retains the backward-compatible unrestricted behavior.
+    enabled = admin_key in extra
     return SlashAccessPolicy(
         enabled=enabled,
         admin_user_ids=admin_ids,
