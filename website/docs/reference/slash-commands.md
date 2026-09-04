@@ -26,7 +26,11 @@ See the per-platform docs for examples — the structure is identical across pla
 - [Mattermost](../user-guide/messaging/mattermost.md)
 - [Signal](../user-guide/messaging/signal.md)
 
-If `allow_admin_from` is unset for a scope, that scope stays in unrestricted backward-compat mode — every allowed user can run every command.
+`allow_admin_from` is read by **presence**, not by content:
+
+- **Unset** — that scope stays in unrestricted backward-compat mode: every allowed user can run every command.
+- **Explicit empty list** (`allow_admin_from: []`) — gating is active and *nobody* is an admin. Everyone lands in the regular-user tier: the always-allowed floor (`/help`, `/whoami`) plus whatever you list in `user_allowed_commands`. Use this for a shared group where the bot should answer everyone but no one should be able to run `/stop` or `/update`.
+- **Non-empty list** — the listed IDs are admins; everyone else is a regular user.
 
 ## Interactive CLI slash commands
 

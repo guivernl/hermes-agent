@@ -390,6 +390,8 @@ gateway:
 
 **Backward compat:** if `allow_admin_from` is not set for a scope, the tier split is disabled for that scope and every allowed user has full access. Existing installs keep working with no changes — opt in when you want the distinction.
 
+**No-admin scopes:** `allow_admin_from` is read by presence, so an explicit empty list is not the same as an unset key. `allow_admin_from: []` keeps the tier split *active* and makes everyone a regular user — the `/help` and `/whoami` floor plus `user_allowed_commands`, and no admin commands for anyone. That is the configuration for a shared household or team group where the agent should talk to everybody but nobody should hold `/stop`, `/update`, or approval controls.
+
 #### Inspecting your access
 
 Use `/whoami` from any platform to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run. See the [Telegram](/user-guide/messaging/telegram#slash-command-access-control) and [Discord](/user-guide/messaging/discord#slash-command-access-control) pages for platform-specific examples.
